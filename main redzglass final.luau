@@ -3878,7 +3878,7 @@ do
 	local _txt=Instance.new("TextLabel")
 	_txt.Size=UDim2.new(0.9,0,0,28) _txt.Position=UDim2.new(0.5,0,0.47,110)
 	_txt.AnchorPoint=Vector2.new(0.5,0) _txt.BackgroundTransparency=1
-	_txt.Text="mac-lol-hub！！" _txt.TextColor3=Color3.fromRGB(210,248,254)
+	_txt.Text="！mac-lol-hub！" _txt.TextColor3=Color3.fromRGB(210,248,254)
 	_txt.TextSize=30 _txt.Font=Enum.Font.BuilderSansMedium
 	_txt.TextTransparency=1 _txt.ZIndex=3 _txt.Parent=_bg
 

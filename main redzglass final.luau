@@ -3995,6 +3995,8 @@ if ab.KeySystem then
 			KeyMain.Title.Text    = ab.KeySettings.Title    or ab.Name or "Key System"
 			KeyMain.Subtitle.Text = ab.KeySettings.Subtitle or "Key System"
 			KeyMain.NoteMessage.Text = ab.KeySettings.Note  or "No instructions"
+			
+KeyMain.BackgroundColor3 = Color3.fromRGB(15, 20, 50)
 
 			-- 初期状態 (透明)
 			KeyMain.Size = UDim2.new(0, 467, 0, 175)

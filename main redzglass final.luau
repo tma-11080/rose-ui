@@ -3878,7 +3878,8 @@ do
 	local _txt=Instance.new("TextLabel")
 	_txt.Size=UDim2.new(0.9,0,0,28) _txt.Position=UDim2.new(0.5,0,0.47,110)
 	_txt.AnchorPoint=Vector2.new(0.5,0) _txt.BackgroundTransparency=1
-	_txt.Text="！mac-lol-hub！" _txt.TextColor3=Color3.fromRGB(210,248,254)
+	_txt.Text=ab.LoadingTitle or ab.Title or "mac-lol-ui"
+	_txt.TextColor3=Color3.fromRGB(210,248,254)
 	_txt.TextSize=30 _txt.Font=Enum.Font.BuilderSansMedium
 	_txt.TextTransparency=1 _txt.ZIndex=3 _txt.Parent=_bg
 
@@ -3995,8 +3996,6 @@ if ab.KeySystem then
 			KeyMain.Title.Text    = ab.KeySettings.Title    or ab.Name or "Key System"
 			KeyMain.Subtitle.Text = ab.KeySettings.Subtitle or "Key System"
 			KeyMain.NoteMessage.Text = ab.KeySettings.Note  or "No instructions"
-			
-KeyMain.BackgroundColor3 = Color3.fromRGB(15, 20, 50)
 
 			-- 初期状態 (透明)
 			KeyMain.Size = UDim2.new(0, 467, 0, 175)
@@ -4371,6 +4370,38 @@ end)
 u(ar.Activated,function()
 as:Dialog(aA)
 end)
+
+-- HubIconをTabsScrollの親フレームに追加
+if ae.HubIcon and ae.HubIcon ~= "" then
+	local _tabFrame = ak:FindFirstChild("TabsScroll")
+	if _tabFrame then
+		local _iconFrameSize = ad.X.Offset - 16
+		local _iconFrame = Instance.new("Frame")
+		_iconFrame.Name = "HubIconFrame"
+		_iconFrame.Size = UDim2.new(0, ad.X.Offset, 0, _iconFrameSize + 16)
+		_iconFrame.Position = UDim2.new(0, 0, 0, 0)
+		_iconFrame.BackgroundTransparency = 1
+		_iconFrame.BorderSizePixel = 0
+		_iconFrame.ZIndex = 2
+		_iconFrame.Parent = _tabFrame.Parent
+
+		local _iconImg = Instance.new("ImageLabel")
+		_iconImg.Name = "HubIcon"
+		_iconImg.Size = UDim2.fromOffset(_iconFrameSize, _iconFrameSize)
+		_iconImg.Position = UDim2.new(0.5, 0, 0.5, 0)
+		_iconImg.AnchorPoint = Vector2.new(0.5, 0.5)
+		_iconImg.BackgroundColor3 = Color3.fromRGB(30, 30, 40)
+		_iconImg.BorderSizePixel = 0
+		_iconImg.Image = ae.HubIcon
+		_iconImg.ScaleType = Enum.ScaleType.Fit
+		_iconImg.ZIndex = 3
+		_iconImg.Parent = _iconFrame
+		Instance.new("UICorner", _iconImg).CornerRadius = UDim.new(0, 10)
+
+		_tabFrame.Size = UDim2.new(0, ad.X.Offset, 1, -ac - (_iconFrameSize + 16))
+		_tabFrame.Position = UDim2.new(0, 0, 1, 0)
+	end
+end
 
 return as
 end
